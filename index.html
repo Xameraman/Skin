@@ -3,189 +3,232 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#171a16">
-  <title>NOVA Skin Lab | Minecraft Bedrock Skin Editor</title>
-  <meta name="description" content="A focused Minecraft Bedrock skin editor for pixel-precise texture painting, layers, 3D preview, and PNG export.">
+  <meta name="theme-color" content="#100d17">
+  <title>NOVA Skin Editor | Minecraft Bedrock</title>
+  <meta name="description" content="Create and edit Minecraft Bedrock skins with a pixel-precise texture editor, live 3D preview, layers, and PNG export.">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-editor" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-skins" viewBox="0 0 24 24"><path d="M8 5a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></symbol>
+  <symbol id="i-templates" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-1.1 1-2.2 1.3-2.2 3M12 17.5h.01"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M5 14v6h14v-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 15v5h14v-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.8 5.7 3.5 3.5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14 4 6 6-9.5 9.5a3.5 3.5 0 0 1-5-5L14 4Z"/><path d="M5.5 17.5c-1.5 0-2.5 1-2.5 2.5 0 .7-.4 1.2-1 1.5 2.5.4 5-.5 5-2.5 0-.8-.6-1.5-1.5-1.5Z"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 19-4-4a2 2 0 0 1 0-2.8l8.2-8.3a2 2 0 0 1 2.9 0l6.7 6.7a2 2 0 0 1 0 2.8L14 20H8l-1-1Z"/><path d="m9 7 8 8"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="m4 11 7-7 8 8-7 7-8-8Z"/><path d="M14 14h.01M19 17c0 2-1.3 3-3 3s-3-1-3-3 3-5 3-5 3 3 3 5Z"/></symbol>
+  <symbol id="i-picker" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4-.8L20 7.2 16.8 4 4.8 16 4 20Z"/><path d="m9 15 3 3"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="m5 19 14-14"/><path d="M4 20h2M18 4h2"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-shade" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-replace" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 1m-14 10-2-1a7 7 0 0 0 12.5-3"/></symbol>
+  <symbol id="i-layer" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 8 4 12l5 4"/><path d="M4 12h10a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 8 5 4-5 4"/><path d="M20 12H10a6 6 0 0 0-6 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 1M4 17l2-1a7 7 0 0 0 12.5-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path d="m3.5 8.5 8.5 5 8.5-5M12 13.5V21"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-2h4l2 2h4v13H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+</svg>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div>
-        <div class="brand-name">NOVA <span>SKIN LAB</span></div>
-        <div class="brand-subtitle">BEDROCK TEXTURE WORKSPACE</div>
-      </div>
-    </div>
-    <div class="top-actions"><span class="topbar-context">PROJECT / EDIT</span>
-      <label class="theme-picker"><span>Theme</span><select id="themeSelect"><option value="midnight">Midnight</option><option value="graphite">Graphite</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
-      <button class="ghost-btn" id="newBtn">New project</button>
-      <button class="ghost-btn" id="templateBtn" hidden>Templates</button>
-      <button class="ghost-btn" id="referenceBtn">Reference</button>
-      <button class="ghost-btn" id="importBtn" hidden>Import PNG</button>
-      <button class="primary-btn" id="exportBtn">Export PNG</button>
+    <a class="brand" href="#editorWorkspace" aria-label="NOVA Skin Editor home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-copy"><strong>NOVA <em>SKIN EDITOR</em></strong><small>MINECRAFT BEDROCK WORKSPACE</small></span>
+    </a>
+    <div class="topbar-actions">
+      <div class="theme-picker"><span>Theme</span><select id="themeSelect" aria-label="Color theme"><option value="midnight">Midnight</option><option value="graphite">Graphite</option><option value="light">Light</option><option value="contrast">High contrast</option></select></div>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <button class="top-action" id="newBtn" type="button"><svg class="icon"><use href="#i-plus"/></svg><span>New</span></button>
+      <button class="top-action" id="importBtn" type="button"><svg class="icon"><use href="#i-upload"/></svg><span>Import</span></button>
+      <button class="primary-action" id="exportBtn" type="button"><svg class="icon"><use href="#i-download"/></svg><span>Export PNG</span></button>
       <input id="skinFileInput" type="file" accept="image/png,.png,image/webp,.webp,image/jpeg,.jpg,.jpeg" hidden>
       <input id="referenceFileInput" type="file" accept="image/png,.png,image/webp,.webp,image/jpeg,.jpg,.jpeg" hidden>
       <input id="geometryFileInput" type="file" accept="application/json,.json,.geo.json" hidden>
     </div>
   </header>
 
-  <main class="workspace">
-    <aside class="sidebar left-panel">
-      <div class="panel-intro"><span>01 / WORKBENCH</span><strong>Draw & edit</strong><small>Tools and texture controls</small></div>
-<section class="panel-section">
-        <div class="section-heading"><span>DRAW TOOLS</span><span class="micro-note">tap to learn</span></div>
+  <main class="workbench">
+    <nav class="app-nav" aria-label="NOVA navigation">
+      <div class="nav-caption">WORKSPACE</div>
+      <a class="nav-link active" href="#editorWorkspace"><svg class="icon"><use href="#i-editor"/></svg><span>Editor</span></a>
+      <a class="nav-link" href="#mySkinsPanel"><svg class="icon"><use href="#i-skins"/></svg><span>My skins</span></a>
+      <button class="nav-link" id="templateBtn" type="button"><svg class="icon"><use href="#i-templates"/></svg><span>Templates</span></button>
+      <button class="nav-link" id="guideBtn" type="button"><svg class="icon"><use href="#i-guide"/></svg><span>Guides</span></button>
+      <div class="nav-rule"></div>
+      <div class="nav-foot"><span class="nav-status-dot"></span><span>Local project</span></div>
+      <div class="nav-version">NOVA SKIN LAB</div>
+    </nav>
+
+    <aside class="sidebar tool-sidebar" aria-label="Drawing tools and texture settings">
+      <div class="sidebar-heading"><div><span class="panel-overline">TOOLS</span><h2>Draw & edit</h2></div><span class="panel-count">10</span></div>
+      <section class="panel-section tools-section">
+        <div class="section-heading"><span>Drawing tools</span><span class="micro-note">Select a tool</span></div>
         <div class="tool-grid" id="toolGrid">
-          <button class="tool-btn active" data-tool="pencil"><b>✎</b><span>Pencil</span></button>
-          <button class="tool-btn" data-tool="brush"><b>◌</b><span>Brush</span></button>
-          <button class="tool-btn" data-tool="eraser"><b>⌫</b><span>Eraser</span></button>
-          <button class="tool-btn" data-tool="fill"><b>▧</b><span>Fill</span></button>
-          <button class="tool-btn" data-tool="picker"><b>◉</b><span>Pick</span></button>
-          <button class="tool-btn" data-tool="line"><b>╱</b><span>Line</span></button>
-          <button class="tool-btn" data-tool="rect"><b>□</b><span>Rect</span></button>
-          <button class="tool-btn" data-tool="circle"><b>○</b><span>Circle</span></button>
-          <button class="tool-btn" data-tool="shade"><b>☼</b><span>Light / Dark</span></button>
-          <button class="tool-btn" data-tool="replace"><b>↺</b><span>Replace Color</span></button>
+          <button class="tool-btn active" type="button" data-tool="pencil"><svg class="icon"><use href="#i-pencil"/></svg><span>Pencil</span></button>
+          <button class="tool-btn" type="button" data-tool="brush"><svg class="icon"><use href="#i-brush"/></svg><span>Brush</span></button>
+          <button class="tool-btn" type="button" data-tool="eraser"><svg class="icon"><use href="#i-eraser"/></svg><span>Eraser</span></button>
+          <button class="tool-btn" type="button" data-tool="fill"><svg class="icon"><use href="#i-fill"/></svg><span>Fill</span></button>
+          <button class="tool-btn" type="button" data-tool="picker"><svg class="icon"><use href="#i-picker"/></svg><span>Color pick</span></button>
+          <button class="tool-btn" type="button" data-tool="line"><svg class="icon"><use href="#i-line"/></svg><span>Line</span></button>
+          <button class="tool-btn" type="button" data-tool="rect"><svg class="icon"><use href="#i-rect"/></svg><span>Rectangle</span></button>
+          <button class="tool-btn" type="button" data-tool="circle"><svg class="icon"><use href="#i-circle"/></svg><span>Circle</span></button>
+          <button class="tool-btn" type="button" data-tool="shade"><svg class="icon"><use href="#i-shade"/></svg><span>Shade</span></button>
+          <button class="tool-btn" type="button" data-tool="replace"><svg class="icon"><use href="#i-replace"/></svg><span>Replace</span></button>
         </div>
-        <div class="tool-help" id="toolHelp"><strong id="toolHelpTitle">Pencil</strong><span id="toolHelpText">Draw one clean texture pixel. Drag to make pixel lines.</span><span class="tool-help-tip" id="toolHelpTip">Tip: zoom in before tiny face details.</span></div>
+        <div class="tool-help" id="toolHelp"><div class="tool-help-top"><strong id="toolHelpTitle">Pencil</strong><span class="tool-help-state">ACTIVE TOOL</span></div><span id="toolHelpText">Draw one clean texture pixel. Drag to make pixel lines.</span><span class="tool-help-tip" id="toolHelpTip">Tip: zoom in before tiny face details.</span></div>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>BRUSH SETTINGS</span></div>
-        <div class="control-row"><label>Size <output id="brushSizeValue">1 px</output></label><input id="brushSize" type="range" min="1" max="16" value="1"></div>
-        <div class="control-row"><label>Opacity <output id="brushOpacityValue">100%</output></label><input id="brushOpacity" type="range" min="10" max="100" value="100" step="5"></div>
-        <div class="control-row inline"><label>Shape</label><select id="brushShape"><option value="square">Square</option><option value="circle">Circle</option></select></div>
-        <div class="control-row inline"><label>Shading</label><select id="shadeMode"><option value="darken">Darken</option><option value="lighten">Lighten</option></select></div>
-        <div class="control-row"><label>Replace tolerance <output id="toleranceValue">0</output></label><input id="replaceTolerance" type="range" min="0" max="80" value="0"></div>
-        <label class="toggle-row"><span>Pixel perfect brush</span><input id="pixelPerfect" type="checkbox" checked><i></i></label>
-        <label class="toggle-row"><span>Mirror paint</span><input id="mirrorToggle" type="checkbox"><i></i></label>
-      </section>
-
-      <section class="panel-section">
-        <div class="section-heading"><span>CANVAS VIEW</span></div>
-        <div class="view-buttons"><button class="mini-btn" id="zoomOutBtn">−</button><div class="zoom-readout" id="zoomReadout">100%</div><button class="mini-btn" id="zoomInBtn">+</button><button class="mini-btn wide" id="fitBtn">Fit</button></div>
-        <div class="sub-actions"><button class="mini-btn wide" id="centerBtn">Center</button><button class="mini-btn wide" id="clearReferenceBtn">Clear ref</button></div>
-        <label class="toggle-row"><span>Pixel grid</span><input id="gridToggle" type="checkbox" checked><i></i></label>
-        <label class="toggle-row"><span>Checkerboard</span><input id="checkerToggle" type="checkbox" checked><i></i></label>
-        <label class="toggle-row"><span>Outer layer</span><input id="outerToggle" type="checkbox" checked><i></i></label>
-        <label class="toggle-row"><span>Reference image</span><input id="referenceToggle" type="checkbox"><i></i></label>
-        <div class="control-row"><label>Reference opacity <output id="referenceOpacityValue">35%</output></label><input id="referenceOpacity" type="range" min="5" max="90" value="35" step="5"></div>
-      </section>
-
-      <section class="panel-section">
-        <div class="section-heading"><span>UV FOCUS</span><span class="micro-note">easy areas</span></div>
-        <button class="primary-wide" id="focusBtn">🎯 Focus an area</button>
-        <div class="focus-lock-row"><span id="focusStatus">No focus selected</span><button class="mini-btn" id="focusLockBtn">🔓 Lock</button></div>
-      </section>
-
-      <section class="panel-section">
-        <div class="section-heading"><span>TEXTURE LAYERS</span><span class="micro-note">paint target</span></div>
-        <div class="layer-grid" id="layerGrid">
-          <button class="layer-btn active" data-layer="both"><span>Both</span><small>base + outer</small></button>
-          <button class="layer-btn" data-layer="base"><span>Base</span><small>normal skin</small></button>
-          <button class="layer-btn" data-layer="outer"><span>Outer</span><small>hat / clothing</small></button>
+      <details class="panel-section settings-section" open>
+        <summary class="section-heading"><span>Brush settings</span><svg class="icon chevron"><use href="#i-chevron"/></svg></summary>
+        <div class="settings-content">
+          <div class="control-row"><label for="brushSize">Size <output id="brushSizeValue">1 px</output></label><input id="brushSize" type="range" min="1" max="16" value="1"></div>
+          <div class="control-row"><label for="brushOpacity">Opacity <output id="brushOpacityValue">100%</output></label><input id="brushOpacity" type="range" min="10" max="100" value="100" step="5"></div>
+          <div class="control-row inline"><label for="brushShape">Shape</label><select id="brushShape"><option value="square">Square</option><option value="circle">Circle</option></select></div>
+          <div class="control-row inline"><label for="shadeMode">Shading</label><select id="shadeMode"><option value="darken">Darken</option><option value="lighten">Lighten</option></select></div>
+          <div class="control-row"><label for="replaceTolerance">Replace tolerance <output id="toleranceValue">0</output></label><input id="replaceTolerance" type="range" min="0" max="80" value="0"></div>
+          <label class="toggle-row"><span>Pixel perfect brush</span><input id="pixelPerfect" type="checkbox" checked><i></i></label>
+          <label class="toggle-row"><span>Mirror paint</span><input id="mirrorToggle" type="checkbox"><i></i></label>
         </div>
-        <div class="lock-grid"><button class="lock-btn" id="baseLockBtn">🔓 Base</button><button class="lock-btn" id="outerLockBtn">🔓 Outer</button></div>
-      </section>
+      </details>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>COLOR PALETTE</span><button class="tiny-link" id="clearRecentBtn">Clear recent</button></div>
-        <div class="color-editor"><input id="colorInput" type="color" value="#7FD7FF"><div class="hex-wrap"><span>#</span><input id="hexInput" value="7FD7FF" maxlength="6" spellcheck="false"></div></div>
+      <section class="panel-section palette-section">
+        <div class="section-heading"><span>Color palette</span><button class="tiny-link" id="clearRecentBtn" type="button">Clear recent</button></div>
+        <div class="color-editor"><input id="colorInput" type="color" value="#B58AFF" aria-label="Selected color"><label class="hex-wrap"><span>#</span><input id="hexInput" value="B58AFF" maxlength="6" spellcheck="false" aria-label="Hex color"></label></div>
         <div class="swatches" id="swatches"></div>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>EDIT HISTORY</span></div>
-        <div class="history-buttons"><button class="mini-btn wide" id="undoBtn">↶ Undo</button><button class="mini-btn wide" id="redoBtn">↷ Redo</button></div>
+      <details class="panel-section settings-section">
+        <summary class="section-heading"><span>Canvas controls</span><svg class="icon chevron"><use href="#i-chevron"/></svg></summary>
+        <div class="settings-content">
+          <div class="view-buttons"><button class="mini-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button><output class="zoom-readout" id="zoomReadout">100%</output><button class="mini-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button><button class="mini-btn wide" id="fitBtn" type="button">Fit</button></div>
+          <div class="sub-actions"><button class="mini-btn wide" id="centerBtn" type="button">Center view</button><button class="mini-btn wide" id="clearReferenceBtn" type="button">Clear reference</button></div>
+          <label class="toggle-row"><span>Pixel grid</span><input id="gridToggle" type="checkbox" checked><i></i></label>
+          <label class="toggle-row"><span>Checkerboard</span><input id="checkerToggle" type="checkbox" checked><i></i></label>
+          <label class="toggle-row"><span>Outer layer visible</span><input id="outerToggle" type="checkbox" checked><i></i></label>
+          <label class="toggle-row"><span>Reference image</span><input id="referenceToggle" type="checkbox"><i></i></label>
+          <div class="control-row"><label for="referenceOpacity">Reference opacity <output id="referenceOpacityValue">35%</output></label><input id="referenceOpacity" type="range" min="5" max="90" value="35" step="5"></div>
+          <button class="secondary-action full-width" id="referenceBtn" type="button"><svg class="icon"><use href="#i-camera"/></svg> Load reference image</button>
+        </div>
+      </details>
+
+      <section class="panel-section focus-section">
+        <div class="section-heading"><span>UV focus</span><span class="micro-note">Quick navigation</span></div>
+        <button class="secondary-action full-width" id="focusBtn" type="button"><svg class="icon"><use href="#i-fit"/></svg> Focus on a body part</button>
+        <div class="focus-lock-row"><span id="focusStatus">No focus selected</span><button class="mini-btn" id="focusLockBtn" type="button">Unlock</button></div>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>MY SKINS</span><button class="tiny-link" id="saveLibraryBtn">Save current</button></div>
+      <section class="panel-section history-section">
+        <div class="section-heading"><span>Edit history</span></div>
+        <div class="history-buttons"><button class="mini-btn wide" id="undoBtn" type="button"><svg class="icon"><use href="#i-undo"/></svg> Undo</button><button class="mini-btn wide" id="redoBtn" type="button"><svg class="icon"><use href="#i-redo"/></svg> Redo</button></div>
+      </section>
+
+      <section class="panel-section my-skins-section" id="mySkinsPanel">
+        <div class="section-heading"><span>My skins</span><button class="tiny-link" id="saveLibraryBtn" type="button">Save current</button></div>
         <div class="library-list" id="libraryList"></div>
       </section>
     </aside>
 
-    <section class="center-stage">
-      <section class="workspace-heading">
-        <div class="workspace-heading-copy">
-          <div class="workspace-eyebrow">TEXTURE WORKSPACE <span>/</span> 2D EDITOR</div>
-          <h1>Skin texture</h1>
-          <p>Paint directly on the UV map. Your changes appear in the character preview.</p>
-        </div>
-        <div class="workspace-heading-actions">
-          <span class="workspace-format">PNG <i></i> PIXEL EDITOR</span>
-          <button class="heading-action" id="heroUploadBtn" title="Import a skin">＋ Import skin</button>
-          <button class="heading-action" id="heroTemplateBtn" title="Choose an editable template">Choose template</button>
-        </div>
-      </section>
+    <section class="center-stage" id="editorWorkspace">
+      <div class="workspace-heading">
+        <div class="workspace-heading-copy"><span class="workspace-location">NOVA / WORKSPACE</span><h1>Skin Editor</h1><p>Paint the texture. Check the model. Export your finished skin.</p></div>
+        <div class="workspace-heading-actions"><button class="heading-action" id="heroUploadBtn" type="button"><svg class="icon"><use href="#i-upload"/></svg> Import skin</button><button class="heading-action" id="heroTemplateBtn" type="button"><svg class="icon"><use href="#i-templates"/></svg> Choose template</button></div>
+      </div>
 
       <div class="stage-topline">
-        <div class="document-meta"><span class="status-dot"></span><strong id="docStatus">Untitled skin</strong><span>•</span><span id="docSize">64×64</span><span id="focusMeta" class="focus-meta" hidden></span></div>
-        <div class="model-picker"><label>Model<select id="modelSelect"><option value="classic">Classic / Steve · 4px arms</option><option value="slim">Slim / Alex · 3px arms</option></select></label><label>Texture<select id="textureSizeSelect"><option value="64">64×64</option><option value="128">128×128 HD</option><option value="custom">Custom</option></select></label></div>
-        <div class="stage-actions"><button class="icon-btn" id="gridBtn" title="Toggle grid">#</button><button class="icon-btn" id="checkerBtn" title="Toggle checkerboard">▦</button><button class="icon-btn" id="guideBtn" title="Open guide">?</button></div>
+        <div class="document-meta"><span class="status-dot"></span><strong id="docStatus">Untitled skin</strong><span class="meta-separator">/</span><span id="docSize">64×64</span><span id="focusMeta" class="focus-meta" hidden></span></div>
+        <div class="stage-actions"><button class="icon-btn" id="gridBtn" type="button" title="Toggle pixel grid" aria-label="Toggle pixel grid"><svg class="icon"><use href="#i-grid"/></svg></button><button class="icon-btn" id="checkerBtn" type="button" title="Toggle checkerboard" aria-label="Toggle checkerboard">▦</button><button class="mini-btn" id="resetViewBtn" type="button">Reset view</button></div>
       </div>
 
-      <div class="stage-wrap" id="stageWrap">
-        <div class="canvas-pane active" id="canvasPane">
-          <canvas id="editorCanvas" aria-label="Minecraft skin texture editor"></canvas>
-          <div class="reference-chip" id="referenceChip" hidden>REFERENCE LOADED</div>
-          <div class="canvas-overlay top-left"><span id="canvasModeLabel">UV TEXTURE MAP</span><span id="canvasResolutionLabel">64×64</span></div>
-          <div class="canvas-overlay bottom-right"><span id="cursorReadout">X: —  Y: —</span></div>
-          <div class="canvas-focus-indicator" id="canvasFocusIndicator" hidden></div>
-        </div>
+      <div class="edit-stage">
+        <section class="preview-panel">
+          <div class="surface-heading"><div><span class="surface-overline">LIVE MODEL</span><h2>3D Preview</h2></div><span class="live-pill" id="previewStatus">LIVE</span></div>
+          <div class="mini-preview-card"><canvas id="miniPreviewCanvas" aria-label="Interactive 3D character preview"></canvas><div class="mini-preview-label">Drag to orbit · Pinch or wheel to zoom</div></div>
+          <div class="preview-controls"><button class="mini-btn" data-camera="front" type="button">Front</button><button class="mini-btn" data-camera="top" type="button">Top</button><button class="mini-btn" data-camera="back" type="button">Back</button><button class="mini-btn" data-camera="left" type="button">Left</button><button class="mini-btn" data-camera="right" type="button">Right</button><button class="mini-btn" data-camera="reset" type="button">Reset</button><button class="mini-btn" data-camera="bottom" type="button">Bottom</button><button class="mini-btn" data-camera="fit" type="button">Fit</button></div>
+        </section>
+
+        <section class="texture-panel">
+          <div class="surface-heading texture-heading"><div><span class="surface-overline">2D TEXTURE MAP</span><h2>Canvas editor</h2></div><div class="model-picker"><label for="modelSelect">Model<select id="modelSelect"><option value="classic">Classic / Steve</option><option value="slim">Slim / Alex</option></select></label><label for="textureSizeSelect">Texture<select id="textureSizeSelect"><option value="64">64×64</option><option value="128">128×128 HD</option><option value="custom">Custom</option></select></label></div></div>
+          <div class="stage-wrap" id="stageWrap">
+            <div class="canvas-pane active" id="canvasPane">
+              <canvas id="editorCanvas" aria-label="Minecraft skin texture editor"></canvas>
+              <div class="reference-chip" id="referenceChip" hidden>REFERENCE LOADED</div>
+              <div class="canvas-overlay top-left"><span id="canvasModeLabel">UV TEXTURE MAP</span><span id="canvasResolutionLabel">64×64</span></div>
+              <div class="canvas-overlay bottom-right"><span id="cursorReadout">X: — Y: —</span></div>
+              <div class="canvas-focus-indicator" id="canvasFocusIndicator" hidden></div>
+            </div>
+          </div>
+          <div class="canvas-footer"><div class="tool-context"><span class="context-label">ACTIVE</span><strong id="activeToolLabel">Pencil</strong><span class="context-separator">/</span><span id="layerContext">Both layers</span><span class="context-separator">/</span><span id="gestureHint">1 finger paints · 2 fingers pan/zoom · wheel zoom</span></div><div class="canvas-quick-actions"><button class="mini-btn" id="walkToggleBtn" type="button">Walk preview</button></div></div>
+        </section>
       </div>
 
-      <div class="bottom-toolbar">
-        <div class="tool-context"><span class="context-label">ACTIVE</span><strong id="activeToolLabel">Pencil</strong><span class="context-separator">•</span><span id="layerContext">Both layers</span><span class="context-separator">•</span><span id="gestureHint">1 finger paints · 2 fingers pan/zoom · wheel zoom</span></div>
-        <div class="quick-actions"><button class="mini-btn" id="resetViewBtn">Reset view</button><button class="mini-btn" id="walkToggleBtn">▶ Walk</button></div>
-      </div>
+      <section class="template-strip">
+        <div class="template-strip-heading"><div><span class="surface-overline">START WITH A BASE</span><h2>Quick templates</h2></div><button class="tiny-link" type="button" id="templateStripAction" onclick="document.getElementById('templateBtn').click()">Browse all templates</button></div>
+        <div class="template-strip-grid"><button class="template-card" type="button" data-template="classic"><img src="assets/complete-classic-template.png" alt="Classic Steve starter texture"><span class="template-card-copy"><strong>Classic</strong><small>4px arms</small></span></button><button class="template-card" type="button" data-template="slim"><img src="assets/complete-slim-template.png" alt="Slim Alex starter texture"><span class="template-card-copy"><strong>Slim</strong><small>3px arms</small></span></button><button class="template-card" type="button" data-template="demo128"><img src="assets/demo-128.png" alt="128 by 128 demo texture"><span class="template-card-copy"><strong>HD demo</strong><small>128×128</small></span></button></div>
+      </section>
     </section>
 
-    <aside class="sidebar right-panel">
-      <div class="panel-intro"><span>02 / INSPECTOR</span><strong>Preview & detail</strong><small>Check the finished character</small></div>
-      <section class="panel-section">
-        <div class="section-heading"><span>3D CHARACTER</span><span class="live-pill" id="previewStatus">LIVE</span></div>
-        <div class="mini-preview-card"><canvas id="miniPreviewCanvas"></canvas><div class="mini-preview-label">LIVE MODEL • DRAG TO ORBIT • PINCH TO ZOOM</div></div>
-        <div class="preview-controls"><button class="mini-btn" data-camera="front">Front</button><button class="mini-btn" data-camera="top">Top</button><button class="mini-btn" data-camera="back">Back</button><button class="mini-btn" data-camera="left">Left</button><button class="mini-btn" data-camera="right">Right</button><button class="mini-btn" data-camera="reset">Reset</button><button class="mini-btn" data-camera="bottom">Bottom</button><button class="mini-btn" data-camera="fit">Fit</button></div>
+    <aside class="sidebar inspector-sidebar" aria-label="Layers, animation, and export settings">
+      <div class="sidebar-heading"><div><span class="panel-overline">INSPECTOR</span><h2>Layers & settings</h2></div><span class="inspector-ready">READY</span></div>
+      <section class="panel-section layer-section">
+        <div class="section-heading"><span>Layer stack</span><svg class="icon section-icon"><use href="#i-layer"/></svg></div>
+        <div class="layer-grid" id="layerGrid"><button class="layer-btn active" type="button" data-layer="both"><span>Both layers</span><small>Base + outer</small></button><button class="layer-btn" type="button" data-layer="base"><span>Inner layer</span><small>Base skin</small></button><button class="layer-btn" type="button" data-layer="outer"><span>Outer layer</span><small>Hat + clothing</small></button></div>
+        <div class="lock-grid"><button class="lock-btn" id="baseLockBtn" type="button"><svg class="icon"><use href="#i-unlock"/></svg> Unlock base</button><button class="lock-btn" id="outerLockBtn" type="button"><svg class="icon"><use href="#i-unlock"/></svg> Unlock outer</button></div>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>ANIMATION</span></div>
-        <div class="animation-row"><button class="mini-btn wide active" id="idleBtn">Idle</button><button class="mini-btn wide" id="walkBtn">Walk</button><button class="mini-btn wide" id="pauseAnimBtn">Pause</button></div>
-        <div class="control-row"><label>Speed <output id="animSpeedValue">1×</output></label><input id="animSpeed" type="range" min="0.5" max="1.5" value="1" step="0.1"></div>
+      <section class="panel-section model-section">
+        <div class="section-heading"><span>Model setup</span></div>
+        <div class="control-row inline"><label for="modelSelect">Model type</label><span class="value-note" id="modelSummary">Bedrock</span></div>
+        <div class="section-copy">Choose Classic or Slim in the canvas header. Texture resolution can be changed there too.</div>
+      </section>
+
+      <section class="panel-section animation-section">
+        <div class="section-heading"><span>Preview animation</span></div>
+        <div class="animation-row"><button class="mini-btn wide active" id="idleBtn" type="button">Idle</button><button class="mini-btn wide" id="walkBtn" type="button">Walk</button><button class="mini-btn wide" id="pauseAnimBtn" type="button">Pause</button></div>
+        <div class="control-row"><label for="animSpeed">Speed <output id="animSpeedValue">1×</output></label><input id="animSpeed" type="range" min="0.5" max="1.5" value="1" step="0.1"></div>
         <label class="toggle-row"><span>Auto performance</span><input id="autoPerformance" type="checkbox" checked><i></i></label>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>CUSTOM ASSETS</span></div>
-        <button class="secondary-wide" id="customTextureBtn">🧩 Upload custom texture</button>
+      <section class="panel-section assets-section">
+        <div class="section-heading"><span>Custom assets</span></div>
+        <button class="secondary-action full-width" id="customTextureBtn" type="button"><svg class="icon"><use href="#i-upload"/></svg> Upload custom texture</button>
         <input id="customTextureInput" type="file" accept="image/png,.png,image/webp,.webp,image/jpeg,.jpg,.jpeg" hidden>
-        <button class="secondary-wide" id="geometryBtn">◇ Load geometry JSON</button>
+        <button class="secondary-action full-width" id="geometryBtn" type="button">Load geometry JSON</button>
         <div class="section-copy" id="geometryStatus">No custom geometry loaded.</div>
-        <div class="experimental-note"><b>4D / 5D note</b><span>Custom texture and geometry workflows vary by pack/tool. Nova preserves the texture and optional JSON, but does not promise that a PNG alone will carry custom geometry into Minecraft.</span></div>
+        <div class="experimental-note"><b>Custom geometry</b><span>Custom texture and geometry workflows vary by pack and tool. A PNG alone does not include custom geometry.</span></div>
       </section>
 
-      <section class="panel-section">
-        <div class="section-heading"><span>TEXTURE CHECKS</span></div>
+      <section class="panel-section checks-section">
+        <div class="section-heading"><span>Texture checks</span></div>
         <div class="checks" id="checks"></div>
       </section>
 
       <section class="panel-section tips-section">
-        <div class="section-heading"><span>CONTROLS</span></div>
-        <p><b>Canvas:</b> one finger paints, two fingers pan/zoom, mouse wheel zooms around the cursor. Use <b>Focus</b> to jump directly to a head, hand, arm, leg, or face.</p>
+        <div class="section-heading"><span>Canvas controls</span></div>
+        <p>One finger paints. Two fingers pan and zoom. The mouse wheel zooms around the cursor. Use Focus to jump to a head, hand, arm, leg, or face.</p>
       </section>
     </aside>
   </main>
 </div>
 
-<div class="modal-backdrop" id="focusModal" hidden><div class="modal-card focus-modal"><div class="modal-head"><div><div class="modal-kicker">EASY NAVIGATION</div><h2>Focus on an area</h2><p>Select a part, then a face. Nova will zoom and center it for you.</p></div><button class="modal-close" data-close="focusModal">×</button></div><div class="focus-part-grid" id="focusPartGrid"></div><div class="focus-face-grid" id="focusFaceGrid"></div><div class="modal-foot"><span id="focusModalStatus">Choose a part.</span><button class="mini-btn" id="focusApplyBtn">Apply focus</button></div></div></div>
+<div class="modal-backdrop" id="focusModal" hidden><div class="modal-card focus-modal" role="dialog" aria-modal="true" aria-labelledby="focusTitle"><div class="modal-head"><div><div class="modal-kicker">UV NAVIGATION</div><h2 id="focusTitle">Focus on an area</h2><p>Select a body part, then a face. The canvas will zoom to that texture region.</p></div><button class="modal-close" type="button" data-close="focusModal" aria-label="Close">×</button></div><div class="focus-part-grid" id="focusPartGrid"></div><div class="focus-face-grid" id="focusFaceGrid"></div><div class="modal-foot"><span id="focusModalStatus">Choose a part.</span><button class="primary-action" id="focusApplyBtn" type="button">Apply focus</button></div></div></div>
 
-<div class="modal-backdrop" id="guideModal" hidden><div class="modal-card guide-modal"><div class="modal-head"><div><div class="modal-kicker">NO UV KNOWLEDGE NEEDED</div><h2>Skin editor guide</h2><p>Use Focus to jump to a specific area. The character preview is read-only and is for checking the finished skin from different angles.</p></div><button class="modal-close" data-close="guideModal">×</button></div><div class="guide-grid"><div><h3>Quick actions</h3><div class="guide-action"><b>2D Skin Canvas</b><span>Traditional texture editing. Best for pixel-perfect work.</span></div><div class="guide-action"><b>Character preview</b><span>Use the preview to inspect the finished skin. Editing stays safely on the 2D skin canvas.</span></div><div class="guide-action"><b>🎯 Focus + 🔒 Lock</b><span>Jump to a head, hand, arm, leg, or specific face and keep it highlighted while you move the canvas.</span></div><div class="guide-action"><b>Layers</b><span>Base = normal skin. Outer = hat, jacket, sleeve, and other overlay pixels.</span></div></div><div><h3>Why a skin can look wrong</h3><div class="guide-note">Minecraft textures use fixed UV regions. Drawing on the wrong rectangle can put an eye on the back of a head or move a shoe onto a leg. Nova's Focus highlights the exact texture area so you do not have to memorize the unfolded map.</div><div class="guide-note">128×128 skins use the same layout at higher pixel density. Larger custom textures are treated as advanced assets.</div></div></div></div></div>
+<div class="modal-backdrop" id="guideModal" hidden><div class="modal-card guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="modal-head"><div><div class="modal-kicker">NOVA HELP</div><h2 id="guideTitle">Skin editor guide</h2><p>Use the texture map to edit. The 3D preview is for checking the result from different angles.</p></div><button class="modal-close" type="button" data-close="guideModal" aria-label="Close">×</button></div><div class="guide-grid"><div><h3>Editing workflow</h3><div class="guide-action"><b>Texture canvas</b><span>Paint directly on the UV texture. Zoom in for individual pixel work.</span></div><div class="guide-action"><b>Character preview</b><span>Inspect the finished skin from the front, back, sides, top, and bottom.</span></div><div class="guide-action"><b>Focus navigation</b><span>Jump to the head, hands, arms, legs, or a specific face without memorizing the UV map.</span></div><div class="guide-action"><b>Layer stack</b><span>Inner is the base skin. Outer is the hat, jacket, sleeve, and overlay pixels.</span></div></div><div><h3>Texture notes</h3><div class="guide-note">Minecraft textures use fixed UV regions. Drawing on the wrong rectangle can put details on an unexpected face. Focus highlights the selected texture area.</div><div class="guide-note">128×128 skins use the same layout at a higher pixel density. Larger custom textures are treated as advanced assets.</div></div></div></div></div>
 
-<div class="modal-backdrop" id="templateModal" hidden><div class="modal-card"><div class="modal-head"><div><div class="modal-kicker">STARTING POINT</div><h2>Choose a starter</h2><p>These are complete editable templates. Upload your own skin instead if you already have one.</p></div><button class="modal-close" data-close="templateModal">×</button></div><div class="template-grid"><button class="template-card" data-template="classic"><img src="assets/complete-classic-template.png"><strong>Classic / Steve</strong><span>4px arms</span></button><button class="template-card" data-template="slim"><img src="assets/complete-slim-template.png"><strong>Slim / Alex</strong><span>3px arms</span></button><button class="template-card" data-template="demo128"><img src="assets/demo-128.png"><strong>128×128 demo</strong><span>HD texture test</span></button></div></div></div>
+<div class="modal-backdrop" id="templateModal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="templateTitle"><div class="modal-head"><div><div class="modal-kicker">STARTING POINTS</div><h2 id="templateTitle">Choose a template</h2><p>Each starter is editable. You can also import your own skin at any time.</p></div><button class="modal-close" type="button" data-close="templateModal" aria-label="Close">×</button></div><div class="template-grid"><button class="template-card" type="button" data-template="classic"><img src="assets/complete-classic-template.png" alt="Classic Steve texture"><span class="template-card-copy"><strong>Classic / Steve</strong><small>4px arms</small></span></button><button class="template-card" type="button" data-template="slim"><img src="assets/complete-slim-template.png" alt="Slim Alex texture"><span class="template-card-copy"><strong>Slim / Alex</strong><small>3px arms</small></span></button><button class="template-card" type="button" data-template="demo128"><img src="assets/demo-128.png" alt="128 by 128 demo texture"><span class="template-card-copy"><strong>128×128 demo</strong><small>HD texture test</small></span></button></div></div></div>
 
-<div class="modal-backdrop" id="newModal" hidden><div class="modal-card"><div class="modal-head"><div><div class="modal-kicker">NEW PROJECT</div><h2>Start clean</h2><p>Choose a model and texture size. Nova keeps your current project safe until you confirm.</p></div><button class="modal-close" data-close="newModal">×</button></div><div class="new-grid"><label>Model<select id="newModel"><option value="classic">Classic / Steve</option><option value="slim">Slim / Alex</option></select></label><label>Texture<select id="newSize"><option value="64">64×64</option><option value="128">128×128</option><option value="256">256×256 advanced</option></select></label></div><div class="modal-foot"><span>No data is deleted until you confirm.</span><button class="primary-btn" id="confirmNewBtn">Create new</button></div></div></div>
+<div class="modal-backdrop" id="newModal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="newTitle"><div class="modal-head"><div><div class="modal-kicker">NEW PROJECT</div><h2 id="newTitle">Start a new skin</h2><p>Choose a model and texture size. Your current project stays safe until you confirm.</p></div><button class="modal-close" type="button" data-close="newModal" aria-label="Close">×</button></div><div class="new-grid"><label for="newModel">Model<select id="newModel"><option value="classic">Classic / Steve</option><option value="slim">Slim / Alex</option></select></label><label for="newSize">Texture<select id="newSize"><option value="64">64×64</option><option value="128">128×128</option><option value="256">256×256 advanced</option></select></label></div><div class="modal-foot"><span>No data is removed until you confirm.</span><button class="primary-action" id="confirmNewBtn" type="button">Create project</button></div></div></div>
 
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <script src="src/app.js" defer></script>
